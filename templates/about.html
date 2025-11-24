@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}About Pamba Hotel{% endblock %}
+
+{% block content %}
+    <header class="page-header">
+        <h1>PAMBA HOTEL</h1>
+    </header>
+
+    <div class="content-section">
+        <p>
+            Pamba Hotel is a world-class luxury hotel aiming to provide its esteemed customers with an unforgettable experience.
+            Experience your perfect getaway at Pamba Hotel, a premier luxury hotel in Nairobi, Kenya.
+            Our hotel is located in Karen, near the Waterfront Mall Karen.
+            Whether you're here for a business meeting, a romantic escape, or a family adventure, you'll find it easy to explore.
+            With 147 spacious, air-conditioned rooms, a stunning courtyard perfect for sunny days, various dining options, and a serene poolside area,
+            Pamba Hotel is where luxury meets relaxation.
+        </p>
+    </div>
+
+    <div class="content-section">
+        <h2>Event Spaces at Pamba Hotel</h2>
+        <p>
+            If you are planning an event in Nairobi, Pamba Hotel is the premier choice.
+            Our superior facilities and spacious grounds make us the go-to venue for conferences, weddings, and special celebrations.
+            Our friendly, attentive team is dedicated to ensuring that every detail is taken care of, creating a memorable experience for you and your guests.
+        </p>
+    </div>
+
+    <div class="content-section">
+        <h2>Rooms & Suites</h2>
+        <img src="{{ url_for('static', filename='images/room-deluxe.jpg') }}" alt="Deluxe Room Interior">
+        <p>
+            At Pamba Hotel, you'll find the perfect accommodation to suit your needs.
+            Our rooms and suites are designed with your comfort and convenience in mind, offering a range of options.
+            Each room is equipped with modern amenities such as high-speed Wi-Fi, satellite TV, a minibar, tea/coffee maker, and 24-hour room service.
+        </p>
+        <img src="{{ url_for('static', filename='images/room.jpg') }}" alt="Standard Room Interior">
+    </div>
+
+    <div class="content-section">
+        <h2>Wedding Venue & Events</h2>
+        <img src="{{ url_for('static', filename='images/wedding-venue.jpg') }}" alt="Elegant Wedding Venue">
+        <p>
+            Make your special day unforgettable at Pamba Hotel.
+            Whether you're planning a grand wedding, an intimate reception, or a lively cocktail party, our team is here to bring your vision to life.
+            Choose from our picturesque gardens or elegant indoor venues, complemented by exquisite cuisine and exceptional service.
+            Every detail is designed to create a memorable event tailored to your unique style.
+        </p>
+        
+        <h2>Dining Area</h2>
+        <p>
+            Immerse yourself in a rich culinary experience accentuated with Italian classics, Arabian flavours and international cuisine.
+            Our bars provide sophisticated yet intimate spaces, ideal for relaxation.
+            Pamba Hotel offers both buffet-style and à la carte meals, with live cooking stations adding an interactive flair to your dining experience.
+        </p>
+        <img src="{{ url_for('static', filename='images/dining.jpg') }}" alt="Hotel Dining Area">
+    </div>
+
+    <!-- START OF COMBINED CONTACT SECTION -->
+    <div class="content-section">
+        <div class="container-contact">
+            <h2>Contact Us</h2>
+            <p>We'd love to hear from you! For immediate assistance, use the contact details below.</p>
+            
+            <div class="contact-info">
+                <h3>Our Contact Details</h3>
+                <p><strong>Phone:</strong> 0742848354 or 0725163488</p>
+                <p><strong>Email:</strong> <a href="mailto:pambahotela@gmail.com">pambahotela@gmail.com</a></p>
+                <p><strong>Location:</strong> Karen, near the Waterfront Mall Karen, Nairobi, Kenya</p>
+            </div>
+
+            <form action="#" method="POST" class="contact-form">
+                <h3>Send Us an Inquiry</h3>
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" rows="5" required></textarea>
+
+                <button type="submit" class="btn primary">Send Message</button>
+            </form>
+        </div>
+    </div>
+    <!-- END OF COMBINED CONTACT SECTION -->
+{% endblock %}

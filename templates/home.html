@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome to Pamba Hotel{% endblock %}
+
+{% block content %}
+    <section class="hero" role="banner" aria-label="Welcome section">
+        <h2>Welcome to Pamba Hotel</h2>
+        <p>Your comfort is our priority. Enjoy world-class hospitality and serene surroundings.</p>
+        <button onclick="document.getElementById('bookingModal').style.display='block'" class="btn primary">Book Now</button>
+    </section>
+
+    <section class="rooms">
+        <h3>Our Rooms</h3>
+        
+        <div class="room-grid">
+            
+            <div class="room-card">
+                <a href="{{ url_for('rooms_page') }}" class="room-link">
+                    <img src="{{ url_for('static', filename='images/room-single.jpg') }}" alt="Standard Single Room">
+                    <h4>Standard Single</h4>
+                </a>
+                <p>Basic single room suitable for one guest.</p>
+                <p>Price: **KES 3,000** per night</p>
+                <p>Capacity: 1 guest</p>
+                <button onclick="openBookingModal(1)" class="btn secondary">Book Now</button>
+            </div>
+            
+            <div class="room-card">
+                <a href="{{ url_for('rooms_page') }}" class="room-link">
+                   <img src="{{ url_for('static', filename='images/room-deluxe.jpg') }}" alt="Premium Single Room">
+                    <h4>Premium Single</h4>
+                </a>
+                <p>Upgraded single room with better amenities.</p>
+                <p>Price: **KES 5,000** per night</p>
+                <p>Capacity: 1 guest</p>
+                <button onclick="openBookingModal(2)" class="btn secondary">Book Now</button>
+            </div>
+            
+            <div class="room-card">
+                <a href="{{ url_for('rooms_page') }}" class="room-link">
+                    <img src="{{ url_for('static',filename='images\double room.webp')}}" alt="Double Room">
+                    <h4>Double</h4>
+                </a>
+                <p>Room designed for two guests.</p>
+                <p>Price: **KES 10,000** per night</p>
+                <p>Capacity: 2 guests</p>
+                <button onclick="openBookingModal(3)" class="btn secondary">Book Now</button>
+            </div>
+            
+            <div class="room-card">
+                <a href="{{ url_for('rooms_page') }}" class="room-link">
+                    <img src="{{ url_for('static', filename='images/placeholder-triple.jpg') }}" alt="Triple Room">
+                    <h4>Triple</h4>
+                </a>
+                <p>Spacious room suitable for three guests.</p>
+                <p>Price: **KES 12,000** per night</p>
+                <p>Capacity: 3 guests</p>
+                <button onclick="openBookingModal(4)" class="btn secondary">Book Now</button>
+            </div>
+            
+            <div class="room-card">
+                <a href="{{ url_for('rooms_page') }}" class="room-link">
+                    <img src="{{ url_for('static', filename='images/placeholder-family.jpg') }}" alt="Family Plan Room">
+                    <h4>Family Plan</h4>
+                </a>
+                <p>Large family suite accommodating up to five guests.</p>
+                <p>Price: **KES 15,000** per night</p>
+                <p>Capacity: 5 guests</p>
+                <button onclick="openBookingModal(5)" class="btn secondary">Book Now</button>
+            </div>
+            
+        </div>
+    </section>
+
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="document.getElementById('bookingModal').style.display='none'">&times;</span>
+            <h2>Make a Reservation</h2>
+            <form id="bookingForm" action="{{ url_for('bookings_page') }}" method="GET">
+                <div class="form-group">
+                    <label for="firstName">First Name</label>
+                    <input type="text" id="firstName" name="firstName" required>
+                </div>
+                <div class="form-group">
+                    <label for="lastName">Last Name</label>
+                    <input type="text" id="lastName" name="lastName" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="checkIn">Check-in Date</label>
+                    <input type="date" id="checkIn" name="checkIn" required>
+                </div>
+                <div class="form-group">
+                    <label for="checkOut">Check-out Date</label>
+                    <input type="date" id="checkOut" name="checkOut" required>
+                </div>
+                <input type="hidden" id="roomType" name="roomType" value="">
+                <button type="submit" class="btn primary">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Maps RoomTypeID (1-5) to the type name for context
+    const roomTypes = [
+        { id: 1, name: 'Standard Single' },
+        { id: 2, name: 'Premium Single' },
+        { id: 3, name: 'Double' },
+        { id: 4, name: 'Triple' },
+        { id: 5, name: 'Family Plan' }
+    ];
+
+    function openBookingModal(typeId) {
+        const modal = document.getElementById('bookingModal');
+        const roomTypeInput = document.getElementById('roomType');
+        
+        // Find the room type name
+        const selectedType = roomTypes.find(r => r.id === typeId);
+        
+        // Update hidden field and modal title
+        if (selectedType) {
+            roomTypeInput.value = selectedType.id;
+            modal.querySelector('h2').innerText = `Reserve the ${selectedType.name}`;
+        } else {
+            roomTypeInput.value = '';
+            modal.querySelector('h2').innerText = 'Make a Reservation';
+        }
+        
+        modal.style.display = 'block';
+    }
+
+    // Close the modal if the user clicks outside of it
+    window.onclick = function(event) {
+        const modal = document.getElementById('bookingModal');
+        if (event.target == modal) {
+            modal.style.display = "none";
+        }
+    }
+</script>
+{% endblock %}

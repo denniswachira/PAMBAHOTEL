@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Book Your Stay{% endblock %}
+
+{% block content %}
+    <h2>Make a Reservation</h2>
+    <p>Please enter your desired dates and room type below.</p>
+    <form action="" method="POST" class="booking-form">
+        <label for="checkin">Check-in Date:</label>
+        <input type="date" id="checkin" name="checkin" required>
+        
+        <label for="checkout">Check-out Date:</label>
+        <input type="date" id="checkout" name="checkout" required>
+        
+        <label for="room_type">Room Type:</label>
+        <select id="room_type" name="room_type">
+            <option value="">-- Select Room Type --</option>
+            <option value="1">Standard Single ($3,000)</option>
+            <option value="2">Premium Single ($5,000)</option>
+            <option value="3">Double ($10,000)</option>
+            <option value="4">Triple ($12,000)</option>
+            <option value="5">Family Plan ($15,000)</option>
+        </select>
+        
+        <button type="submit" class="btn primary">Check Availability & Book</button>
+    </form>
+{% endblock %}

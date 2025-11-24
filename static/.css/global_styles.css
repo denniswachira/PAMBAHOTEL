@@ -1,0 +1,208 @@
+/* --------------------------------------------------------
+   Global Custom Styles (Room Grid, Modal, About Page Content)
+-------------------------------------------------------- */
+
+/* Informational Content Sections (About Page) */
+.content-section {
+    background-color: white;
+    padding: 30px;
+    margin: 20px auto;
+    width: 100%;
+    max-width: 1000px;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    text-align: center; 
+}
+
+.content-section h2, .content-section h3 {
+    color: #444;
+    margin-top: 20px;
+    font-size: 24px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.content-section p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 15px auto;
+    width: 90%; 
+}
+
+/* Images within content sections */
+.content-section img {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    display: block;
+    margin: 20px auto;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Contact Form Container inside About Page */
+.container-contact {
+    padding: 20px;
+    max-width: 500px; /* Limit width for form readability */
+    margin: 20px auto;
+    background: var(--light-color); /* Use a lighter background for contrast */
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    text-align: left;
+}
+
+.contact-form label {
+    display: block;
+    margin: 10px 0 5px;
+    font-weight: bold;
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+.contact-form .btn {
+    width: 100%;
+}
+
+
+/* --------------------------------------------------------
+   Home Page Specific Styles (Rooms Grid & Modal)
+-------------------------------------------------------- */
+
+.rooms h3 {
+    text-align: center;
+    font-size: 28px;
+    color: var(--dark-color);
+    margin-bottom: 25px;
+}
+
+/* Rooms Grid */
+.room-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    padding: 0 0 40px 0;
+}
+
+.room-card {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+    padding: 0;
+    text-align: center;
+    overflow: hidden;
+    transition: transform 0.3s;
+}
+.room-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.room-card h4 {
+    margin: 10px 0;
+    color: var(--primary-color);
+    font-size: 1.2em;
+}
+
+.room-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    margin: 0 0 10px 0;
+    border-radius: 10px 10px 0 0;
+}
+
+.room-card p {
+    font-size: 14px;
+    margin: 5px 15px;
+    width: auto;
+}
+
+.room-card button {
+    margin-bottom: 20px;
+    width: 80%;
+}
+
+/* Modal (Booking Popup) */
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 1000; 
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    overflow: auto; 
+    background-color: rgba(0,0,0,0.6); 
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 10% auto; 
+    padding: 30px;
+    border: none;
+    width: 90%; 
+    max-width: 500px;
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-content h2 {
+    color: var(--dark-color);
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 24px;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 36px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.close:hover,
+.close:focus {
+    color: var(--danger-color);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.form-group label {
+    display: block;
+    text-align: left;
+    margin: 10px 0 5px;
+    font-weight: 600;
+}
+
+.form-group input {
+    font-size: 16px;
+}
+

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+    <h2>Welcome to the Dashboard, {{ session.get('username', 'Guest') }}</h2>
+    <p class="text-muted">You are logged in as a {{ session.get('role', 'Staff') }}.</p>
+
+    <div class="admin-nav">
+        <ul>
+            <li><a href="{{ url_for('manage_rooms') }}" class="btn secondary">Manage Rooms</a></li>
+            <li><a href="{{ url_for('manage_bookings') }}" class="btn secondary">Manage Bookings</a></li>
+            <li><a href="{{ url_for('manage_employees') }}" class="btn secondary">Manage Employees</a></li>
+            <li><a href="{{ url_for('admin_logout') }}" class="btn danger">Logout</a></li>
+        </ul>
+    </div>
+    
+    <section class="dashboard-stats">
+        <h3>Quick Stats (Placeholders)</h3>
+        <!-- Stats will be loaded dynamically later -->
+        <div class="stat-card">
+            <h3>Total Rooms</h3>
+            <p class="stat-number">50</p>
+        </div>
+        <div class="stat-card">
+            <h3>Active Bookings</h3>
+            <p class="stat-number">7</p>
+        </div>
+        <div class="stat-card">
+            <h3>Revenue Today</h3>
+            <p class="stat-number">KES 120k</p>
+        </div>
+    </section>
+{% endblock %}
+
